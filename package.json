@@ -1,0 +1,29 @@
+{
+  "name": "veeb_maik",
+  "version": "1.0.0",
+  "description": "veebiprogrammeerimise veeb",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://IcY-EE@github.com/IcY-EE/Veeb.git"
+  },
+  "keywords": [
+    "õppetöö",
+    "node.js",
+    "express.js",
+    "Tallinna",
+    "Ülikool"
+  ],
+  "author": "Maik Hellamaa",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/IcY-EE/Veeb/issues"
+  },
+  "homepage": "https://github.com/IcY-EE/Veeb#readme",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
