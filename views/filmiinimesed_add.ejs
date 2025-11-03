@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+
+<html lang="et">
+
+<head>
+  <meta charset="utf-8">
+  <title>Maik Hellamaa</title>
+</head>
+<body>
+<img src="images/vp_banner_2025_TA.jpg" alt="kursuse bänner">
+<h1>Maik Hellamaa</h1>
+<p>See leht on loodud veebiprogrammeerimise kursusel<a href="https://www.tlu.ee"> tlüs.</a>
+</p>
+<hr>
+<ul>
+<li><a href="/">Avaleht</a></li>
+<li><a href="/Eestifilm">Eesti filmi avaleht</a></li>
+</ul>
+<hr>
+<h2>Eesti filmiinimeste lisamine andmebaasi</h2>
+<form method="POST">
+	<label for="firsNameInput">Filmiinimese eesnimi</label>
+	<input id="firstNameInput" name="firstNameInput" type="text" placeholder="Eesnimi ..." required>
+	<br>
+	<label for="firsNameInput">Filmiinimese perekonnanimi</label>
+	<input id="lastNameInput" name="lastNameInput" type="text" placeholder="Perekonanimi ..." required>
+	<br>
+	<label for="bornInput">Filmiinimese sünnikuupäev</label>
+	<input id="bornInput" name="bornInput" type="date" required>
+	<br>
+	<label for="deceasedInput">Filmiinimese surmaaeg</label>
+	<input id="deceasedInput" name="deceasedInput" type="date">
+	<br>
+	<input id="personSubmit" name="personSubmit" type="submit" value="Salvesta" required>
+</form>
+<p>Staatus:<%= notice %>
+</body>
+</html>

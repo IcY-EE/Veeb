@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+
+<html lang="et">
+
+<head>
+  <meta charset="utf-8">
+  <title>Maik Hellamaa</title>
+</head>
+<body>
+<img src="images/vp_banner_2025_TA.jpg" alt="kursuse bänner">
+<h1>Maik Hellamaa</h1>
+<p>See leht on loodud veebiprogrammeerimise kursusel<a href="https://www.tlu.ee"> tlüs.</a>
+</p>
+<hr>
+<ul>
+<li><a href="/">Avaleht</a></li>
+<li><a href="/Eestifilm">Eesti filmi avaleht</a></li>
+</ul>
+<hr>
+<h2>Eesti filmid</h2>
+<ol>
+	<% personList.forEach(function(listItem){ %>
+		<li><%= listItem.title %> <br> Filmi valmimisaasta: <%= listItem.production_year%>, <br> Filmi kestvus: <%= listItem.duration %>, Filmi lühikerjeldus <br> <%= listItem.description %></li>
+	<% }); %>
+</ol>
+</body>
+</html>
