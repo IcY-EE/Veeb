@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <title>Maik Hellamaa, veevbiprogrammeerimine – Lisa uudis</title>
+</head>
+<body>
+  <img src="images/vp_banner_2025_TA.jpg" alt="kursuse bänner">
+  <h1>Maik Hellamaa, veebiprogrammeerimine</h1>
+  <p>See leht on loodud veebiprogrammeerimise kursusel <a href="https://www.tlu.ee">Tallinna Ülikoolis</a> ning ei sislda tõsiseltvõetavat sisu!</p>
+  <hr>
+  <ul>
+    <li><a href="/">Avaleht</a></li>
+    <li><a href="/news">Uudised</a></li>
+    <li><a href="/news/add">Lisa uudis</a></li>
+  </ul>
+  <hr>
+
+  <h2>Lisa uus uudis</h2>
+
+  <form method="POST" action="/news/add" enctype="multipart/form-data">
+    <p>
+      <label for="titleInput">Pealkiri:</label><br>
+      <input type="text" id="titleInput" name="titleInput" required>
+    </p>
+
+    <p>
+      <label for="contentInput">Sisu:</label><br>
+      <textarea id="contentInput" name="contentInput" rows="8" cols="60" required></textarea>
+    </p>
+
+    <p>
+      <label for="expireInput">Aegumiskuupäev:</label><br>
+      <input type="date" id="expireInput" name="expireInput" required>
+    </p>
+
+    <p>
+      <label for="photoInput">Foto (vabatahtlik):</label><br>
+      <input type="file" id="photoInput" name="photoInput" accept="image/*">
+    </p>
+
+    <p>
+      <label for="altInput">Foto alt tekst:</label><br>
+      <input type="text" id="altInput" name="altInput">
+    </p>
+
+    <p>
+      <button type="submit">Salvesta uudis</button>
+    </p>
+  </form>
+</body>
+</html>

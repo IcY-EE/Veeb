@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <title>Maik Hellamaa, veevbiprogrammeerimine – Uudised</title>
+</head>
+<body>
+  <img src="images/vp_banner_2025_TA.jpg" alt="kursuse bänner">
+  <h1>Maik Hellamaa, veebiprogrammeerimine</h1>
+  <p>See leht on loodud veebiprogrammeerimise kursusel <a href="https://www.tlu.ee">Tallinna Ülikoolis</a> ning ei sislda tõsiseltvõetavat sisu!</p>
+  <hr>
+  <ul>
+    <li><a href="/">Avaleht</a></li>
+    <li><a href="/news">Uudised</a></li>
+    <li><a href="/news/add">Lisa uudis</a></li>
+  </ul>
+  <hr>
+
+  <h2>Uudised</h2>
+
+  <% if (newsData && newsData.length > 0) { %>
+    <% newsData.forEach(function(news){ %>
+      <article style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+        <h3><%= news.title %></h3>
+
+        <p>
+          <em>
+            Aegub:
+            <% 
+              let expStr;
+              if (news.expire instanceof Date) {
+                expStr = news.expire.toISOString().substring(0, 10);
+              } else {
+                expStr = news.expire.toString().substring(0, 10);
+              }
+            %>
+            <%= expStr %>
+          </em>
+        </p>
+
+        <p><%= news.content %></p>
+
+        <% if (news.photofilename) { %>
+          <p>
+            <img src="/newsphotos/<%= news.photofilename %>"
+                 alt="<%= news.alttext || '' %>"
+                 style="max-width: 300px;">
+          </p>
+        <% } %>
+      </article>
+    <% }); %>
+  <% } else { %>
+    <p>Hetkel ei ole ühtegi aegumata uudist.</p>
+  <% } %>
+</body>
+</html>

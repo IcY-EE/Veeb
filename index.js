@@ -119,4 +119,8 @@ app.use("/galleryphotupload", photoupRouter);
 const galleryRouter = require("./routes/galleryRoutes");
 app.use("/photogallery", galleryRouter);
 
+// UUDISTE marsruudid
+const newsRouter = require("./routes/newsRoutes");
+app.use("/news", newsRouter);
+
 app.listen(5105);
