@@ -94,7 +94,7 @@ app.get("/visitlog", (req, res)=>{
 	let listData = [];
 	fs.readFile("public/txt/visitlog.txt", "utf8", (err, data)=>{
 		if(err){
-			res.render("genericlist", {heading: "Registreeritud kأ¼lastused", listData: ["Ei leidnud أ¼htegi kأ¼lastust!"]});
+			res.render("genericlist", {heading: "Registreeritud külastused", listData: ["Ei leidnud ühtegi külastust!"]});
 		}
 		else {
 			listData = data.split(";");
@@ -102,7 +102,7 @@ app.get("/visitlog", (req, res)=>{
 			for(let i = 0; i < listData.length - 1; i ++){
 				correctListData.push(listData[i]);
 			}
-			res.render("genericlist", {heading: "registreeritud kأ¼lastused", listData: correctListData});
+			res.render("genericlist", {heading: "registreeritud külastused", listData: correctListData});
 		}
 	});
 });
@@ -111,7 +111,7 @@ app.get("/visitlog", (req, res)=>{
 const eestifilmRouter = require("./routes/eestifilmRoutes");
 app.use("/Eestifilm", eestifilmRouter);
 
-//Galerii fotode أ¼leslaadimine
+//Galerii fotode üleslaadimine
 const photoupRouter = require("./routes/photoupRoutes");
 app.use("/galleryphotupload", photoupRouter);
 
@@ -119,8 +119,12 @@ app.use("/galleryphotupload", photoupRouter);
 const galleryRouter = require("./routes/galleryRoutes");
 app.use("/photogallery", galleryRouter);
 
-// UUDISTE marsruudid
+// Konto loomise marsruudid
 const newsRouter = require("./routes/newsRoutes");
 app.use("/news", newsRouter);
+
+// UUDISTE marsruudid
+const signupRouter = require("./routes/signupRoutes");
+app.use("/signup", signupRouter);
 
 app.listen(5105);
